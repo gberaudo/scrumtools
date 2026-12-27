@@ -76,6 +76,11 @@ def main():
         if prc == partial_results.total:
             break
 
+    prefixes = {issue.key.rsplit("-", 1)[0] for issue in results}
+    if len(prefixes) > 1:
+        projects = ", ".join(f"*{prefix}*" for prefix in sorted(prefixes))
+        print(f"Warning: are some cards referencing the wrong sprint? {projects}")
+
     sprint = jiraobj.sprint(sprint_id)
     start_date = dateutil.parser.parse(sprint.startDate)
     end_date = dateutil.parser.parse(sprint.endDate)
